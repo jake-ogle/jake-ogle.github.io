@@ -1,6 +1,6 @@
 # Jacob Ogle — personal site
 
-A dependency-free, terminal/HPC-inspired portfolio built from `~/Desktop/Resume`.
+A dependency-free, terminal/HPC-inspired personal portfolio and technical blog deployed via GitHub Pages at [jake-ogle.github.io](https://jake-ogle.github.io/).
 
 ## Preview
 
@@ -14,20 +14,14 @@ Visit http://localhost:8000. No build step, package install, external fonts, or 
 
 ## GitHub Pages
 
-Target repository: https://github.com/jake-ogle/jake-ogle.github.io.git
-
-The workflow in `.github/workflows/pages.yml` publishes on pushes to `main`.
-In the repository's **Settings → Pages**, select **GitHub Actions** as the source.
-The expected URL is https://jake-ogle.github.io/ once deployment succeeds.
-
-This source was prepared locally because GitHub DNS was unavailable in the authoring session. Existing remote repository contents and settings have not been inspected. Merge these files into the existing checkout before pushing; do not force-push or replace existing history.
+The workflow in `.github/workflows/pages.yml` publishes on pushes to `main` to https://jake-ogle.github.io/.
 
 ## Editing
 
 - `index.html`: profile, technical overview, experience, education, publications, contact.
 - `styles.css`: responsive light and dark palettes, typography, and layout.
 - `script.js`: optional terminal navigation, help, profile, and command history.
-- `assets/Jacob_Ogle_Resume.pdf`: current downloadable résumé. Replace when updated.
+- `assets/Jacob_Ogle_Resume.pdf`: current downloadable résumé.
 
 The main navigation and all content work without JavaScript. The terminal supports `help`, `whoami`, `work`, `experience`, `skills`, `about`, `contact`, `resume`, and `clear`. Up/down arrows recall commands. User input is rendered as plain text and is never executed.
 
@@ -56,9 +50,6 @@ ordinary HTML files, so there is no build step or account to configure.
    case-sensitive; reuse consistent spelling. `blog.js` builds tag filter buttons
    automatically from published cards. Article links and content work without JS.
 4. Preview locally, then commit and push to `main` to publish through GitHub Pages.
-
-The template is not listed as a published article. Keep it as a starting point
-for future posts. There is no browser-based editor; write posts in your code editor.
 
 ## Color themes
 

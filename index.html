@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f3f3ee">
-  <meta name="description" content="Jacob Ogle — Senior Machine Learning Engineer building ML infrastructure, petabyte-scale data workflows, and high-performance computing systems.">
-  <title>Jacob Ogle | ML Infrastructure &amp; HPC</title>
+  <meta name="theme-color" content="#fafafa">
+  <meta name="description" content="Jacob Ogle — Senior Machine Learning Engineer building ML infrastructure, petabyte-scale data workflows, GPU platforms, and open-source systems software.">
+  <title>Jacob Ogle — ML Infrastructure &amp; Systems Engineering</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <script src="theme.js"></script>
   <link rel="stylesheet" href="styles.css">
@@ -13,24 +13,12 @@
   <script src="blog.js" defer></script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to main content</a>
-
-<div class="utility-banner" role="note">
-  <div class="wrap utility-inner">
-    <span class="utility-mark" aria-hidden="true"></span>
-    <span>Portfolio / <strong>Jacob Ogle</strong> · Ann Arbor, MI</span>
-    <span class="utility-status"><span class="status-dot" aria-hidden="true"></span>Ford ADAS DataOps</span>
-  </div>
-</div>
+<a class="skip" href="#main">Skip to content</a>
 
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="#home" aria-label="Jacob Ogle, home">
-      <span class="brand-seal" aria-hidden="true">JO</span>
-      <span class="brand-wordmark">Jacob Ogle</span>
-    </a>
+    <a class="brand" href="#home">Jacob Ogle</a>
     <nav aria-label="Main navigation">
-      <a href="#work">Overview</a>
       <a href="#projects">Projects</a>
       <a href="#experience">Experience</a>
       <a href="#about">Background</a>
@@ -39,299 +27,277 @@
     </nav>
     <div class="header-actions">
       <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Toggle color theme" hidden>Dark</button>
-      <a class="pill-button primary-button header-resume" href="assets/Jacob_Ogle_Resume.pdf">Résumé <span aria-hidden="true">↗</span></a>
+      <a class="btn btn-sm btn-primary" href="assets/Jacob_Ogle_Resume.pdf">Résumé</a>
     </div>
   </div>
 </header>
 
 <main id="main">
-  <!-- Conversational-first front door -->
-  <section class="hero" id="home" aria-labelledby="hero-heading">
-    <div class="hero-backdrop" aria-hidden="true"></div>
-    <div class="wrap hero-inner">
-      <p class="hero-eyebrow">ML Infrastructure · HPC · Systems Engineering</p>
-      <h1 id="hero-heading">Hello, I’m Jacob.</h1>
-      <p class="hero-subtitle">Data at scale, compute with purpose. Whatever you’re looking for about my work, start here.</p>
+  <!-- Hero -->
+  <section class="hero wrap" id="home" aria-labelledby="hero-heading">
+    <p class="hero-meta">Senior Machine Learning Engineer · Ford Motor Company · Ann Arbor, MI</p>
+    <h1 id="hero-heading">Building the infrastructure behind machine learning.</h1>
+    <p class="hero-lead">I design petabyte-scale data pipelines, GPU computing environments, and reliable production systems — and build open-source inference, agent, and HPC tooling in C++, Rust, and Go.</p>
 
-      <div class="composer-shell">
-        <form id="ask-form" class="composer" autocomplete="off" role="search" aria-label="Ask about Jacob Ogle">
-          <label class="sr-only" for="command">Ask a question about Jacob Ogle’s experience, projects, or stack</label>
-          <input
-            id="command"
-            name="command"
-            type="text"
-            maxlength="140"
-            placeholder="Ask about my work, projects, publications, or stack…"
-            spellcheck="false"
-            autocapitalize="off"
-          >
-          <button class="composer-submit" type="submit" aria-label="Submit question">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 19V5"></path>
-              <path d="m5 12 7-7 7 7"></path>
-            </svg>
-          </button>
-        </form>
-
-        <div class="prompt-suggestions" role="group" aria-label="Suggested questions">
-          <button class="chip" type="button" data-query="What do you work on at Ford?">Ford ADAS DataOps</button>
-          <button class="chip" type="button" data-query="Show featured open-source projects">Open-source projects</button>
-          <button class="chip" type="button" data-query="What is your tech stack?">Tech stack</button>
-          <button class="chip" type="button" data-query="Share your publications">Publications</button>
-          <button class="chip" type="button" data-query="How can I reach you?">Contact</button>
-          <button class="chip" type="button" data-query="resume">Résumé PDF ↗</button>
-        </div>
-
-        <div id="ask-output" class="answer-card" role="region" aria-live="polite" aria-label="Answer" hidden></div>
-        <noscript>
-          <p class="noscript-note">Interactive search uses JavaScript. All sections and links are available directly below.</p>
-        </noscript>
-      </div>
-
-      <div class="hero-links">
-        <a class="pill-button primary-button" href="#projects">Explore projects <span aria-hidden="true">↓</span></a>
-        <a class="pill-button ghost-button" href="assets/Jacob_Ogle_Resume.pdf">Read résumé <span aria-hidden="true">↗</span></a>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#projects">View projects</a>
+      <a class="btn btn-secondary" href="assets/Jacob_Ogle_Resume.pdf">Download résumé <span aria-hidden="true">↗</span></a>
+      <div class="hero-social">
+        <a href="https://github.com/jake-ogle">GitHub</a>
+        <a href="https://linkedin.com/in/jakeogle">LinkedIn</a>
+        <a href="mailto:jakeogle@umich.edu">Email</a>
       </div>
     </div>
 
-    <!-- Modular status cards (at-a-glance scale) -->
-    <div class="wrap">
-      <div class="metrics-grid" aria-label="Selected engineering scale">
-        <article class="metric-card">
-          <span class="metric-badge metric-badge-blue">DataOps</span>
-          <p class="metric-value">20+ PB</p>
-          <p class="metric-label">ADAS filesystems &amp; archival pipelines</p>
-          <div class="metric-bar" aria-hidden="true"><span style="width: 92%"></span></div>
-        </article>
-        <article class="metric-card">
-          <span class="metric-badge metric-badge-green">Clinical AI</span>
-          <p class="metric-value">600k–800k</p>
-          <p class="metric-label">Reports extracted on GPU &amp; vLLM infrastructure</p>
-          <div class="metric-bar" aria-hidden="true"><span style="width: 82%"></span></div>
-        </article>
-        <article class="metric-card">
-          <span class="metric-badge metric-badge-navy">Telemetry</span>
-          <p class="metric-value">3 plants / 20+</p>
-          <p class="metric-label">Machines monitored live via Go, MQTT &amp; TimescaleDB</p>
-          <div class="metric-bar" aria-hidden="true"><span style="width: 76%"></span></div>
-        </article>
-        <article class="metric-card">
-          <span class="metric-badge metric-badge-red">Research</span>
-          <p class="metric-value">2 Papers</p>
-          <p class="metric-label">Nature Medicine (2026) &amp; Pediatric Research (2020)</p>
-          <div class="metric-bar" aria-hidden="true"><span style="width: 100%"></span></div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- Technical overview -->
-  <section class="section wrap" id="work" aria-labelledby="work-heading">
-    <div class="section-heading">
+    <dl class="highlights" aria-label="Selected highlights">
       <div>
-        <p class="eyebrow">01 · Capabilities</p>
-        <h2 id="work-heading">What I build</h2>
+        <dt>ADAS Filesystems</dt>
+        <dd>20+ PB</dd>
       </div>
-      <p class="section-summary">Reliable infrastructure connecting large-scale datasets, GPU clusters, and production software.</p>
-    </div>
-
-    <div class="cards-three">
-      <article class="surface-card">
-        <span class="card-index">01</span>
-        <h3>Data infrastructure</h3>
-        <p>Parallel scanning, archival, and processing pipelines for petabyte-scale datasets across on-prem and cloud storage.</p>
-        <p class="card-tags">MPI · Lustre / GPFS · Airflow · GCS</p>
-      </article>
-      <article class="surface-card">
-        <span class="card-index">02</span>
-        <h3>Research &amp; GPU computing</h3>
-        <p>Reproducible training environments, HPC workload scheduling, and low-latency self-hosted model inference.</p>
-        <p class="card-tags">Slurm · Apptainer · PyTorch · vLLM · Metal</p>
-      </article>
-      <article class="surface-card">
-        <span class="card-index">03</span>
-        <h3>Production systems</h3>
-        <p>Telemetry ingestion, time-series storage, live operator dashboards, and automated process observability.</p>
-        <p class="card-tags">Go · Rust · MQTT · Kubernetes · TimescaleDB</p>
-      </article>
-    </div>
+      <div>
+        <dt>Clinical Report Extraction</dt>
+        <dd>600k–800k</dd>
+      </div>
+      <div>
+        <dt>Factory Telemetry</dt>
+        <dd>3 plants / 20+ machines</dd>
+      </div>
+      <div>
+        <dt>Nature Medicine (2026)</dt>
+        <dd>Coauthor</dd>
+      </div>
+    </dl>
   </section>
 
-  <!-- Featured open-source projects -->
-  <section class="section band-subtle" id="projects" aria-labelledby="projects-heading">
+  <!-- Selected Projects -->
+  <section class="section border-top" id="projects" aria-labelledby="projects-heading">
     <div class="wrap">
-      <div class="section-heading">
+      <div class="section-head">
         <div>
-          <p class="eyebrow">02 · Open Source</p>
-          <h2 id="projects-heading">Featured projects</h2>
+          <p class="section-label">Selected Work</p>
+          <h2 id="projects-heading">Open-source projects</h2>
         </div>
-        <a class="pill-button ghost-button" href="https://github.com/jake-ogle">All repositories on GitHub <span aria-hidden="true">↗</span></a>
+        <a class="inline-link" href="https://github.com/jake-ogle">All repositories on GitHub <span aria-hidden="true">↗</span></a>
       </div>
 
       <div class="projects-grid">
-        <a class="project-card" href="https://github.com/jake-ogle/metal-lm">
-          <div class="project-top">
-            <span class="lang-pill">C++20 · Metal · Python</span>
-            <span class="project-arrow" aria-hidden="true">↗</span>
+        <article class="project-card">
+          <div class="project-head">
+            <h3><a href="https://github.com/jake-ogle/metal-lm">metal-lm</a></h3>
+            <a class="card-arrow" href="https://github.com/jake-ogle/metal-lm" aria-label="View metal-lm on GitHub">↗</a>
           </div>
-          <h3>metal-lm</h3>
-          <p>Apple Silicon LLM inference engine with custom MSL kernels, Q4/Q8 quantization, automatic KV-cache prefix reuse, and an OpenAI-compatible server.</p>
-        </a>
-        <a class="project-card" href="https://github.com/jake-ogle/velox">
-          <div class="project-top">
-            <span class="lang-pill">Rust</span>
-            <span class="project-arrow" aria-hidden="true">↗</span>
+          <p class="project-desc">Apple Silicon LLM inference engine featuring custom Metal shaders, Q4/Q8 group quantization, automatic KV-cache prefix reuse, and an OpenAI-compatible server with a stable C-ABI.</p>
+          <p class="project-stack">C++20 · Metal · Python</p>
+        </article>
+
+        <article class="project-card">
+          <div class="project-head">
+            <h3><a href="https://github.com/jake-ogle/velox">velox</a></h3>
+            <a class="card-arrow" href="https://github.com/jake-ogle/velox" aria-label="View velox on GitHub">↗</a>
           </div>
-          <h3>velox</h3>
-          <p>Zero-dependency local coding agent harness for Apple Silicon powered by <code>libmetal_lm.dylib</code>, with streaming diffs, permissions, and subagent swarms.</p>
-        </a>
-        <a class="project-card" href="https://github.com/jake-ogle/slx">
-          <div class="project-top">
-            <span class="lang-pill">Go</span>
-            <span class="project-arrow" aria-hidden="true">↗</span>
+          <p class="project-desc">Zero-dependency local coding agent harness for Apple Silicon bound directly to <code>libmetal_lm.dylib</code>, with streaming Markdown/diffs, tool permissions, and parallel subagent swarms.</p>
+          <p class="project-stack">Rust · C-ABI · CLI / TUI</p>
+        </article>
+
+        <article class="project-card">
+          <div class="project-head">
+            <h3><a href="https://github.com/jake-ogle/slx">slx</a></h3>
+            <a class="card-arrow" href="https://github.com/jake-ogle/slx" aria-label="View slx on GitHub">↗</a>
           </div>
-          <h3>slx</h3>
-          <p>Dependency-free, read-only Slurm terminal dashboard for cluster health, pending bottlenecks, capacity, fair-share, and accounting (with <code>--demo</code> mode).</p>
-        </a>
-        <a class="project-card" href="https://github.com/jake-ogle/mpitk">
-          <div class="project-top">
-            <span class="lang-pill">Rust · MPI</span>
-            <span class="project-arrow" aria-hidden="true">↗</span>
+          <p class="project-desc">Dependency-free, read-only terminal dashboard for Slurm administrators covering node health, pending bottlenecks, capacity, fair-share, priority, and accounting. Includes <code>--demo</code> mode.</p>
+          <p class="project-stack">Go · Slurm · HPC</p>
+        </article>
+
+        <article class="project-card">
+          <div class="project-head">
+            <h3><a href="https://github.com/jake-ogle/mpitk">mpitk</a></h3>
+            <a class="card-arrow" href="https://github.com/jake-ogle/mpitk" aria-label="View mpitk on GitHub">↗</a>
           </div>
-          <h3>mpitk</h3>
-          <p>MPI-based filesystem toolkit built for high-throughput metadata operations and scanning across parallel HPC storage.</p>
-        </a>
-        <a class="project-card" href="https://github.com/jake-ogle/kernels">
-          <div class="project-top">
-            <span class="lang-pill">CUDA C++ · cuTile</span>
-            <span class="project-arrow" aria-hidden="true">↗</span>
+          <p class="project-desc">MPI-based filesystem toolkit for parallel scanning and high-throughput metadata operations across large-scale HPC storage systems.</p>
+          <p class="project-stack">Rust · MPI · Distributed Systems</p>
+        </article>
+
+        <article class="project-card">
+          <div class="project-head">
+            <h3><a href="https://github.com/jake-ogle/kernels">kernels</a></h3>
+            <a class="card-arrow" href="https://github.com/jake-ogle/kernels" aria-label="View kernels on GitHub">↗</a>
           </div>
-          <h3>kernels</h3>
-          <p>Side-by-side SIMT CUDA C++ and tile-based <code>cuda.tile</code> GPU kernels comparing explicit memory management and Tensor Core lowering.</p>
-        </a>
-        <a class="project-card" href="https://github.com/jake-ogle/inkling-2-mini-silicon">
-          <div class="project-top">
-            <span class="lang-pill">Python</span>
-            <span class="project-arrow" aria-hidden="true">↗</span>
+          <p class="project-desc">Side-by-side SIMT CUDA C++ and tile-based <code>cuda.tile</code> GPU kernels comparing explicit shared-memory management against compiler-lowered Tensor Core execution.</p>
+          <p class="project-stack">CUDA C++ · cuTile · Python</p>
+        </article>
+
+        <article class="project-card">
+          <div class="project-head">
+            <h3><a href="https://github.com/jake-ogle/inkling-2-mini-silicon">inkling-2-mini-silicon</a></h3>
+            <a class="card-arrow" href="https://github.com/jake-ogle/inkling-2-mini-silicon" aria-label="View inkling-2-mini-silicon on GitHub">↗</a>
           </div>
-          <h3>inkling-2-mini-silicon</h3>
-          <p>Verified specs, low-RAM streaming weight converter (NVFP4 / Q4_G64 / Q8_G64), and numerical verification suite for Inkling-2-Mini on Apple Silicon.</p>
-        </a>
+          <p class="project-desc">Verified technical specifications, low-RAM streaming checkpoint converter (NVFP4 / Q4_G64 / Q8_G64), and numerical parity verification suite for Inkling-2-Mini on Apple Silicon.</p>
+          <p class="project-stack">Python · Quantization · MoE</p>
+        </article>
       </div>
     </div>
   </section>
 
   <!-- Experience -->
-  <section class="section wrap" id="experience" aria-labelledby="experience-heading">
-    <div class="section-heading">
-      <div>
-        <p class="eyebrow">03 · Experience</p>
-        <h2 id="experience-heading">Across disciplines, into production</h2>
+  <section class="section border-top surface-band" id="experience" aria-labelledby="experience-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="section-label">Career</p>
+          <h2 id="experience-heading">Experience</h2>
+        </div>
+        <a class="inline-link" href="assets/Jacob_Ogle_Resume.pdf">Full résumé PDF <span aria-hidden="true">↗</span></a>
       </div>
-      <a class="pill-button ghost-button" href="assets/Jacob_Ogle_Resume.pdf">Full résumé PDF <span aria-hidden="true">↗</span></a>
+
+      <div class="experience-list">
+        <article class="role">
+          <div class="role-meta">
+            <span class="role-date">Jun 2026 — Present</span>
+            <span class="role-place">Dearborn, MI</span>
+          </div>
+          <div class="role-content">
+            <h3>Senior Machine Learning Engineer</h3>
+            <p class="role-company">Ford Motor Company <span class="sep">·</span> <span class="team">ADAS DataOps</span></p>
+            <p>Petabyte-scale archival, storage observability, Kubernetes ML tooling, and cloud data pipelines.</p>
+          </div>
+        </article>
+
+        <article class="role">
+          <div class="role-meta">
+            <span class="role-date">Dec 2025 — May 2026</span>
+            <span class="role-place">Ann Arbor, MI</span>
+          </div>
+          <div class="role-content">
+            <h3>Senior Machine Learning Engineer</h3>
+            <p class="role-company">Michigan Medicine <span class="sep">·</span> <span class="team">MLiNS Lab</span></p>
+            <p>Clinical AI data infrastructure, parallel report processing, GPU training environments, and self-hosted inference.</p>
+          </div>
+        </article>
+
+        <article class="role">
+          <div class="role-meta">
+            <span class="role-date">Jan 2023 — Nov 2025</span>
+            <span class="role-place">Northwood, OH</span>
+          </div>
+          <div class="role-content">
+            <h3>Software Engineer</h3>
+            <p class="role-company">Magna International</p>
+            <p>Primary engineer for data infrastructure, internal applications, and applied AI across manufacturing plants.</p>
+          </div>
+        </article>
+
+        <article class="role">
+          <div class="role-meta">
+            <span class="role-date">2021 — 2022</span>
+            <span class="role-place">Plymouth, MI</span>
+          </div>
+          <div class="role-content">
+            <h3>Software Engineering Intern</h3>
+            <p class="role-company">Bosch North America <span class="sep">·</span> <span class="team">XC Division</span></p>
+            <p>OTA gateway firmware in MISRA-compliant C on QNX, cross-compilation, and build/signing automation.</p>
+            <p class="role-note">May 2021–May 2022 · Jul–Dec 2022</p>
+          </div>
+        </article>
+
+        <article class="role">
+          <div class="role-meta">
+            <span class="role-date">May — Jul 2022</span>
+            <span class="role-place">Dearborn, MI</span>
+          </div>
+          <div class="role-content">
+            <h3>Product Development Intern</h3>
+            <p class="role-company">Ford Motor Company <span class="sep">·</span> <span class="team">Vehicle Health Alerts</span></p>
+            <p>Vehicle diagnostics and BigQuery analysis supporting investigations of field-reported issues.</p>
+          </div>
+        </article>
+
+        <article class="role">
+          <div class="role-meta">
+            <span class="role-date">Jun 2019 — May 2021</span>
+            <span class="role-place">Ann Arbor, MI</span>
+          </div>
+          <div class="role-content">
+            <h3>Clinical Data Manager / Research Engineer</h3>
+            <p class="role-company">Michigan Medicine <span class="sep">·</span> <span class="team">Bielas &amp; Martin Labs</span></p>
+            <p>HPC genomics workflows, clinical data management, and Python automation for rare disease research.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Focus Areas -->
+  <section class="section border-top wrap" id="work" aria-labelledby="work-heading">
+    <div class="section-head">
+      <div>
+        <p class="section-label">Capabilities</p>
+        <h2 id="work-heading">Core focus areas</h2>
+      </div>
     </div>
 
-    <div class="timeline-card">
-      <article class="job">
-        <p class="job-date">Jun 2026 — Present</p>
-        <div class="job-body">
-          <h3>Senior Machine Learning Engineer</h3>
-          <p class="job-company">Ford Motor Company <span>· ADAS DataOps</span></p>
-          <p>Petabyte-scale archival, storage observability, Kubernetes ML tooling, and cloud data pipelines.</p>
-        </div>
-        <span class="job-place">Dearborn, MI</span>
-      </article>
-      <article class="job">
-        <p class="job-date">Dec 2025 — May 2026</p>
-        <div class="job-body">
-          <h3>Senior Machine Learning Engineer</h3>
-          <p class="job-company">Michigan Medicine <span>· MLiNS Lab</span></p>
-          <p>Clinical AI data infrastructure, parallel report processing, GPU training environments, and self-hosted inference.</p>
-        </div>
-        <span class="job-place">Ann Arbor, MI</span>
-      </article>
-      <article class="job">
-        <p class="job-date">Jan 2023 — Nov 2025</p>
-        <div class="job-body">
-          <h3>Software Engineer</h3>
-          <p class="job-company">Magna International</p>
-          <p>Primary engineer for data infrastructure, internal applications, and applied AI across manufacturing plants.</p>
-        </div>
-        <span class="job-place">Northwood, OH</span>
-      </article>
-      <article class="job">
-        <p class="job-date">2021 — 2022</p>
-        <div class="job-body">
-          <h3>Software Engineering Intern</h3>
-          <p class="job-company">Bosch North America <span>· XC Division</span></p>
-          <p>OTA gateway firmware in MISRA-compliant C on QNX, cross-compilation, and build/signing automation.</p>
-          <p class="job-note">May 2021–May 2022 · Jul–Dec 2022</p>
-        </div>
-        <span class="job-place">Plymouth, MI</span>
-      </article>
-      <article class="job">
-        <p class="job-date">May — Jul 2022</p>
-        <div class="job-body">
-          <h3>Product Development Intern</h3>
-          <p class="job-company">Ford Motor Company <span>· Vehicle Health Alerts</span></p>
-          <p>Vehicle diagnostics and BigQuery analysis supporting investigations of field-reported issues.</p>
-        </div>
-        <span class="job-place">Dearborn, MI</span>
-      </article>
-      <article class="job">
-        <p class="job-date">Jun 2019 — May 2021</p>
-        <div class="job-body">
-          <h3>Clinical Data Manager / Research Engineer</h3>
-          <p class="job-company">Michigan Medicine <span>· Bielas &amp; Martin Labs</span></p>
-          <p>HPC genomics workflows, clinical data management, and Python automation for rare disease research.</p>
-        </div>
-        <span class="job-place">Ann Arbor, MI</span>
-      </article>
+    <div class="focus-grid">
+      <div>
+        <h3>Data infrastructure</h3>
+        <p>Parallel scanning, archival, and processing pipelines for petabyte-scale datasets across on-prem and cloud storage.</p>
+        <p class="focus-tools">MPI · Lustre / GPFS · Airflow · GCS</p>
+      </div>
+      <div>
+        <h3>Research &amp; GPU computing</h3>
+        <p>Training environments, workload scheduling, and low-latency self-hosted model inference across HPC clusters and Apple Silicon.</p>
+        <p class="focus-tools">Slurm · Apptainer · PyTorch · vLLM · Metal</p>
+      </div>
+      <div>
+        <h3>Production systems</h3>
+        <p>Telemetry ingestion, time-series storage, operator dashboards, and automated observability built for reliability.</p>
+        <p class="focus-tools">Go · Rust · MQTT · Kubernetes · TimescaleDB</p>
+      </div>
     </div>
   </section>
 
   <!-- Background, Education, Publications & Toolkit -->
-  <section class="section band-subtle" id="about" aria-labelledby="about-heading">
+  <section class="section border-top surface-band" id="about" aria-labelledby="about-heading">
     <div class="wrap about-grid">
-      <div class="surface-card about-main">
-        <p class="eyebrow">04 · Background</p>
+      <div>
+        <p class="section-label">Background</p>
         <h2 id="about-heading">At the intersection of research and engineering</h2>
-        <p class="body-copy">My work spans clinical research, automotive data, and manufacturing systems. The common thread is building reliable infrastructure for people working with complex data.</p>
-        <p class="body-copy">I’m based in Ann Arbor, Michigan, and pursuing an M.S. in Computer Science at the University of Texas at Austin.</p>
+        <p class="body-text">My work spans clinical research, automotive data, and manufacturing systems. The common thread is building dependable infrastructure for teams working with complex, large-scale data.</p>
+        <p class="body-text">Based in Ann Arbor, Michigan, and currently pursuing an M.S. in Computer Science at the University of Texas at Austin.</p>
 
-        <div class="education">
-          <h3>Education</h3>
-          <div class="edu-row">
-            <span>2026 — Present</span>
-            <p><strong>University of Texas at Austin</strong><br>M.S. Computer Science · in progress</p>
-          </div>
-          <div class="edu-row">
-            <span>2021 — 2025</span>
-            <p><strong>Oregon State University</strong><br>Postbaccalaureate coursework in Computer Science</p>
-          </div>
-          <div class="edu-row">
-            <span>2016 — 2019</span>
-            <p><strong>University of Michigan</strong><br>B.S. Chemistry · Ann Arbor</p>
-          </div>
+        <div class="sub-block">
+          <h3 class="sub-heading">Education</h3>
+          <ul class="clean-list">
+            <li>
+              <span class="list-date">2026 — Present</span>
+              <div><strong>University of Texas at Austin</strong><span>M.S. Computer Science · in progress</span></div>
+            </li>
+            <li>
+              <span class="list-date">2021 — 2025</span>
+              <div><strong>Oregon State University</strong><span>Postbaccalaureate coursework in Computer Science</span></div>
+            </li>
+            <li>
+              <span class="list-date">2016 — 2019</span>
+              <div><strong>University of Michigan</strong><span>B.S. Chemistry · Ann Arbor</span></div>
+            </li>
+          </ul>
         </div>
       </div>
 
-      <div class="about-side">
-        <div class="surface-card">
-          <p class="eyebrow">Coauthored Publications</p>
-          <a class="publication" href="https://doi.org/10.1038/s41591-026-04497-1">
-            <span class="pub-meta">Nature Medicine · 2026</span>
-            <h3>Health system learning enables generalist neuroimaging models <span aria-hidden="true">↗</span></h3>
+      <div class="about-right">
+        <div class="sub-block no-margin-top">
+          <h3 class="sub-heading">Coauthored Publications</h3>
+          <a class="pub-item" href="https://doi.org/10.1038/s41591-026-04497-1">
+            <span class="pub-journal">Nature Medicine · 2026</span>
+            <p>Health system learning enables generalist neuroimaging models <span aria-hidden="true">↗</span></p>
           </a>
-          <a class="publication" href="https://pubmed.ncbi.nlm.nih.gov/31618753/">
-            <span class="pub-meta">Pediatric Research · 2020</span>
-            <h3>Genotype-phenotype analysis of 523 patients by genetics evaluation and clinical exome sequencing <span aria-hidden="true">↗</span></h3>
+          <a class="pub-item" href="https://pubmed.ncbi.nlm.nih.gov/31618753/">
+            <span class="pub-journal">Pediatric Research · 2020</span>
+            <p>Genotype-phenotype analysis of 523 patients by genetics evaluation and clinical exome sequencing <span aria-hidden="true">↗</span></p>
           </a>
         </div>
 
-        <div class="surface-card">
-          <p class="eyebrow">Technical Toolkit</p>
-          <dl class="toolkit-list">
+        <div class="sub-block">
+          <h3 class="sub-heading">Technical Stack</h3>
+          <dl class="stack-dl">
             <div><dt>Languages</dt><dd>Python, Go, C/C++, Rust, Bash, SQL, TypeScript</dd></div>
             <div><dt>Compute</dt><dd>Linux, Slurm, MPI, Kubernetes, Apptainer, PyTorch, Metal</dd></div>
             <div><dt>Data</dt><dd>Airflow, Beam, DuckDB, PostgreSQL, SQL Server, TimescaleDB</dd></div>
@@ -343,13 +309,13 @@
   </section>
 
   <!-- Technical writing -->
-  <section class="section wrap" id="blog" aria-labelledby="blog-heading">
-    <div class="section-heading">
+  <section class="section border-top wrap" id="blog" aria-labelledby="blog-heading">
+    <div class="section-head">
       <div>
-        <p class="eyebrow">05 · Writing</p>
-        <h2 id="blog-heading">Notes from the systems side</h2>
+        <p class="section-label">Writing</p>
+        <h2 id="blog-heading">Notes &amp; articles</h2>
       </div>
-      <p class="section-summary">Articles on software engineering, ML infrastructure, and research computing.</p>
+      <p class="section-note">Engineering writeups on ML infrastructure, software systems, and research computing.</p>
     </div>
 
     <div id="blog-filters" class="blog-tags" role="group" aria-label="Filter articles by tag" hidden></div>
@@ -357,32 +323,30 @@
       <!-- Add published article cards here. See README.md for the copyable format. -->
     </div>
     <p id="blog-empty" class="blog-empty" role="status">No articles published yet. Check back for technical notes and deep dives.</p>
-    <noscript><p class="body-copy">All published articles appear below; tag filtering requires JavaScript.</p></noscript>
+    <noscript><p class="body-text">All published articles appear below; tag filtering requires JavaScript.</p></noscript>
   </section>
 
-  <!-- Contact banner card -->
-  <section class="section contact-wrap" id="contact" aria-labelledby="contact-heading">
-    <div class="wrap">
-      <div class="contact-card">
-        <div class="contact-accent" aria-hidden="true"></div>
-        <p class="eyebrow eyebrow-light">06 · Contact</p>
-        <h2 id="contact-heading">Let’s connect.</h2>
-        <p class="contact-copy">Always happy to talk about ML infrastructure, research computing, inference systems, or engineering problems that need to scale.</p>
-        <div class="contact-actions">
-          <a class="pill-button white-button" href="mailto:jakeogle@umich.edu">jakeogle@umich.edu <span aria-hidden="true">↗</span></a>
-          <a class="pill-button dark-ghost-button" href="https://github.com/jake-ogle">GitHub ↗</a>
-          <a class="pill-button dark-ghost-button" href="https://linkedin.com/in/jakeogle">LinkedIn ↗</a>
-          <a class="pill-button dark-ghost-button" href="assets/Jacob_Ogle_Resume.pdf">Résumé PDF ↗</a>
-        </div>
+  <!-- Contact -->
+  <section class="section border-top surface-band" id="contact" aria-labelledby="contact-heading">
+    <div class="wrap contact-row">
+      <div>
+        <p class="section-label">Contact</p>
+        <h2 id="contact-heading">Get in touch</h2>
+        <p class="contact-desc">Open to conversations about ML infrastructure, research computing, inference systems, and engineering roles.</p>
+      </div>
+      <div class="contact-actions">
+        <a class="btn btn-primary" href="mailto:jakeogle@umich.edu">jakeogle@umich.edu</a>
+        <a class="btn btn-secondary" href="https://github.com/jake-ogle">GitHub ↗</a>
+        <a class="btn btn-secondary" href="https://linkedin.com/in/jakeogle">LinkedIn ↗</a>
+        <a class="btn btn-secondary" href="assets/Jacob_Ogle_Resume.pdf">Résumé PDF ↗</a>
       </div>
     </div>
   </section>
 </main>
 
-<footer class="site-footer">
+<footer class="site-footer border-top">
   <div class="wrap footer-inner">
     <span>© <span id="year">2026</span> Jacob Ogle</span>
-    <span>No trackers, no cookies, no external font requests.</span>
     <a href="#home">Back to top ↑</a>
   </div>
 </footer>

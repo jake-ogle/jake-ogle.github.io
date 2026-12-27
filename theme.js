@@ -10,7 +10,7 @@
   function applyTheme() {
     root.dataset.theme = theme;
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = theme === 'light' ? '#f3f3ee' : '#0d0d0d';
+    if (meta) meta.content = theme === 'light' ? '#fafafa' : '#0b0c0e';
     const button = document.querySelector('.theme-toggle');
     if (button) {
       button.hidden = false;

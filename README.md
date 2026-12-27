@@ -1,6 +1,6 @@
 # Jacob Ogle — personal site
 
-A dependency-free personal portfolio and technical blog deployed via GitHub Pages at [jake-ogle.github.io](https://jake-ogle.github.io/). Styled with a brutalist monochrome aesthetic — stark concrete-white and pitch-black palette (`#f3f3ee` / `#0d0d0d`), acid-yellow highlight accent (`#d4ff24`), sharp `0px` corners, exposed `2px` borders, hard offset drop shadows, heavy neo-grotesque headlines paired with monospace metadata, and a conversational query bar.
+A minimal, dependency-free personal portfolio and technical blog deployed via GitHub Pages at [jake-ogle.github.io](https://jake-ogle.github.io/), highlighting engineering work, open-source projects, publications, and technical writing.
 
 ## Preview
 
@@ -16,15 +16,14 @@ Visit http://localhost:8000. No build step, package install, external fonts, or 
 
 The workflow in `.github/workflows/pages.yml` publishes on pushes to `main` to https://jake-ogle.github.io/.
 
-## Editing
+## Files
 
-- `index.html`: utility banner, conversational hero & prompt chips, scale cards, capabilities, featured open-source projects, experience timeline, background/education/publications, technical writing, and contact card.
-- `styles.css`: responsive light and dark palettes, typography, rounded pill/card geometry, and layout.
-- `script.js`: client-side prompt bar answering questions about experience, projects, stack, publications, education, contact, and résumé with keyboard history (`↑` / `↓`).
+- `index.html`: overview, featured open-source projects, work experience, capabilities, background/publications, writing, and contact.
+- `styles.css`: clean light and dark neutral palettes with responsive layout.
 - `theme.js`: light/dark theme toggle persisted in `localStorage`.
-- `assets/Jacob_Ogle_Resume.pdf`: current downloadable résumé.
-
-All navigation, content, and links work without JavaScript.
+- `blog.js`: tag filtering for technical articles.
+- `script.js`: current year in footer.
+- `assets/Jacob_Ogle_Resume.pdf`: downloadable résumé.
 
 ## Writing technical articles
 
@@ -41,5 +40,5 @@ All navigation, content, and links work without JavaScript.
    </article>
    ```
 
-   Keep the visible tags and comma-separated `data-tags` in sync. `blog.js` builds tag filter buttons automatically from published cards.
-4. Preview locally, then commit and push to `main` to publish through GitHub Pages.
+   Keep visible tags and comma-separated `data-tags` in sync. `blog.js` builds tag filter buttons automatically.
+4. Commit and push to `main` to publish through GitHub Pages.

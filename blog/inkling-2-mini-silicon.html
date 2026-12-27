@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fafafa">
+  <meta name="description" content="Notes from reverse-engineering and converting thinkingmachines/Inkling-2-Mini to run on Apple Silicon under metal-lm.">
+  <title>Converting Inkling-2-Mini for Apple Silicon | Jacob Ogle</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <script src="../theme.js"></script>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html">Jacob Ogle</a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html#blog">← All articles</a>
+    </nav>
+    <div class="header-actions">
+      <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Toggle color theme" hidden>Dark</button>
+    </div>
+  </div>
+</header>
+<main id="main" class="wrap section article-page">
+  <article>
+    <header>
+      <p class="eyebrow">Writing · Jacob Ogle</p>
+      <h1>Converting Inkling-2-Mini for Apple Silicon</h1>
+      <p class="body-copy"><time datetime="2026-12-26">December 26, 2026</time></p>
+      <ul class="blog-tags" aria-label="Article tags"><li>Python</li><li>Quantization</li><li>Apple Silicon</li></ul>
+      <p class="article-lede">Inkling-2-Mini ships as a single 18.2 GiB safetensors shard with mixed NVFP4 and MXFP8 routed experts, three loop passes, and a 318M-parameter vision tower. I wrote a spec, a low-RAM converter, and a test suite before touching a single Metal kernel.</p>
+    </header>
+
+    <p>Most model ports go wrong before you write inference code. You skim the config, assume it looks like Llama or Qwen, and spend a weekend chasing silent NaNs in layer 11. With <code>thinkingmachines/Inkling-2-Mini</code> (commit <code>5703cc20</code>, Apache 2.0), I wanted to skip that trap. So I pulled only the safetensors headers, the JSON configs, and the upstream <code>transformers</code> reference files first, then mapped out every tensor shape and dtype by hand in <a href="https://github.com/jake-ogle/inkling-2-mini-silicon">inkling-2-mini-silicon</a>.</p>
+
+    <h2>A weird checkpoint layout</h2>
+    <p>It isn't a plain dense Transformer. Not even close. The main shard (<code>model-00001-of-00001.safetensors</code>, 19,526,019,168 bytes) holds 1,244 tensors and about 26.07B logical text parameters, plus 422 BF16 tensors for the vision tower. Routed experts alone eat 93.8% of the text parameter count (128 experts per layer, 8 active per token). There's also an optional 592 MiB multi-token prediction shard called <code>mtp.safetensors</code>, which I ignore for text-only inference.</p>
+
+    <p>Two things jumped out once I checked the header. First, the quantization is split down the middle. Layers 0 through 19 store routed experts in NVFP4 (packed <code>U8</code> nibbles with <code>F8_E4M3</code> scales and <code>F32</code> amax/denominator scalars). Layers 20 through 23 switch to MXFP8 (<code>F8_E4M3</code> weights with <code>U8</code> UE8M0 scales). Second, the model loops. It has 24 physical layers, yet a forward pass executes 48 logical layers because core layers 6 through 17 run three passes with their own KV and short-convolution cache slots.</p>
+
+    <p>And the embedding table is padded. Both <code>embed.weight</code> and the untied <code>unembed.weight</code> have 201,024 rows in the checkpoint, even though <code>unpadded_vocab_size</code> is 200,058. Dropping those dead rows trims wasted memory and compute on every logit projection.</p>
+
+    <h2>Keeping converter RAM under a gigabyte</h2>
+    <p>I built <code>convert_inkling2.py</code> to run comfortably on a laptop instead of requiring 64 GB of spare host RAM. It memory-maps the source shard, processes experts and dense matrices in chunks, and calls <code>MADV_DONTNEED</code> on consumed pages so the OS can drop them right away. Peak memory stays under roughly 1 GiB.</p>
+
+    <pre><code>python3 convert_inkling2.py \
+  --raw-dir ./raw_model \
+  --output-dir ~/.metal-lm/models/Inkling-2-Mini-M4 \
+  --include-vision</code></pre>
+
+    <p>The output format (<code>nvfp4-q4g64-q8g64</code>) keeps what's already tight and only re-quantizes what Metal prefers. Layers 0 through 19 stay in exact native NVFP4, bit for bit. Layers 20 through 23 get dequantized from MXFP8 and repacked into affine <code>Q4_G64</code> so they line up with my existing Metal kernels. Large 2D BF16 projections get quantized to <code>Q8_G64</code>, while small sensitive tensors (norms, routers, short convolutions, attention residual queries, and cross-pass queries) stay untouched in BF16 or F32. The script writes five contiguous text shards under 4 GiB each, plus <code>vision.safetensors</code>, totaling 16,113,897,024 bytes across 1,832 tensors. Every tensor offset is 16-byte aligned.</p>
+
+    <h2>Checking parity before trusting output</h2>
+    <p>I split verification into two scripts. <code>verify_inkling2.py</code> checks that NVFP4 experts and passthrough tensors stayed bit-for-bit identical to the raw shard, reports cosine similarity, RMSE, relative L2 error, and SQNR for the quantized layers, and compares Hugging Face <code>tokenizers</code> against <code>metal-lm</code>'s native C++ tokenizer on tricky inputs like CJK text, URLs, emoji, and chat templates.</p>
+
+    <p>For the vision tower (<code>VISION_SPEC.md</code> and <code>verify_vision.py</code>), I generated four tiny synthetic PNGs using pure Python stdlib so nobody needs Pillow just to run a test. One is a four-corner color test (<code>quadrant_80x80.png</code>), one checks right-and-bottom <code>-1.0</code> fill padding (<code>pad_100x60.png</code>), one tests RGBA compositing onto the 8x8 checkerboard alternating 204 and 153 (<code>alpha_80x80.png</code>), and the last is a smooth gradient for axial RoPE and bilinear position interpolation checks (<code>gradient_120x80.png</code>). All intermediate and final FP32 embeddings get saved to <code>vision_ref.npz</code>.</p>
+
+    <h2>What's still rough</h2>
+    <p>The converter and verification scripts are clean, and I already committed the metadata headers and upstream reference files so the specs don't rot if Hugging Face updates the repo. Still, the scripts have hardcoded default paths pointing to my local machine, so anyone else running them needs to pass <code>--raw-dir</code> and <code>--conv-dir</code> explicitly. And the actual weight shards aren't in git (obviously, since the raw shard is 18 GiB). Next time I touch the repo I'll probably replace those defaults with relative paths and wire the C++ tokenizer check into CI if I ever shrink a synthetic test fixture down enough to commit.</p>
+  </article>
+  <p><a class="text-link" href="../index.html#blog">← Back to all articles</a></p>
+</main>
+</body>
+</html>

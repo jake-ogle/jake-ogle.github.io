@@ -320,7 +320,30 @@
 
     <div id="blog-filters" class="blog-tags" role="group" aria-label="Filter articles by tag" hidden></div>
     <div id="blog-posts" class="blog-posts">
-      <!-- Add published article cards here. See README.md for the copyable format. -->
+      <article data-tags="Python,Quantization,Apple Silicon">
+        <time datetime="2026-12-26">December 26, 2026</time>
+        <h3><a href="blog/inkling-2-mini-silicon.html">Converting Inkling-2-Mini for Apple Silicon</a></h3>
+        <p>Specs, a sub-1 GiB streaming converter for mixed NVFP4 and MXFP8 routed experts, and parity checks for the text and vision stacks.</p>
+        <ul class="blog-tags" aria-label="Article tags"><li>Python</li><li>Quantization</li><li>Apple Silicon</li></ul>
+      </article>
+      <article data-tags="Rust,Agents,Apple Silicon">
+        <time datetime="2026-12-24">December 24, 2026</time>
+        <h3><a href="blog/velox.html">Building velox, a zero-dependency local coding agent</a></h3>
+        <p>Why I wrote a coding agent CLI in Rust with zero external crates, direct C-ABI binding to metal-lm, and forgiving tool parsing for small local models.</p>
+        <ul class="blog-tags" aria-label="Article tags"><li>Rust</li><li>Agents</li><li>Apple Silicon</li></ul>
+      </article>
+      <article data-tags="C++,Metal,Apple Silicon">
+        <time datetime="2026-12-19">December 19, 2026</time>
+        <h3><a href="blog/metal-lm.html">Writing metal-lm from scratch on Apple Silicon</a></h3>
+        <p>Zero-copy safetensors loading, runtime Metal shaders without Xcode, Q4/Q8 group quantization, and real M4 Air throughput numbers.</p>
+        <ul class="blog-tags" aria-label="Article tags"><li>C++</li><li>Metal</li><li>Apple Silicon</li></ul>
+      </article>
+      <article data-tags="Rust,MPI,HPC">
+        <time datetime="2026-10-21">October 21, 2026</time>
+        <h3><a href="blog/mpitk.html">Parallel filesystem listing with Rust and MPI</a></h3>
+        <p>Notes on mpitk-ls, a small experimental Rust binary that distributes directory scans across MPI ranks and greedily bundles files for archival.</p>
+        <ul class="blog-tags" aria-label="Article tags"><li>Rust</li><li>MPI</li><li>HPC</li></ul>
+      </article>
     </div>
     <p id="blog-empty" class="blog-empty" role="status">No articles published yet. Check back for technical notes and deep dives.</p>
     <noscript><p class="body-text">All published articles appear below; tag filtering requires JavaScript.</p></noscript>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fafafa">
+  <meta name="description" content="Notes on writing metal-lm, a C++20 LLM inference engine with custom Metal shaders, Q4/Q8 quantization, and zero ML framework dependencies.">
+  <title>Writing metal-lm from scratch on Apple Silicon | Jacob Ogle</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <script src="../theme.js"></script>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html">Jacob Ogle</a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html#blog">← All articles</a>
+    </nav>
+    <div class="header-actions">
+      <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Toggle color theme" hidden>Dark</button>
+    </div>
+  </div>
+</header>
+<main id="main" class="wrap section article-page">
+  <article>
+    <header>
+      <p class="eyebrow">Writing · Jacob Ogle</p>
+      <h1>Writing metal-lm from scratch on Apple Silicon</h1>
+      <p class="body-copy"><time datetime="2026-12-19">December 19, 2026</time></p>
+      <ul class="blog-tags" aria-label="Article tags"><li>C++</li><li>Metal</li><li>Apple Silicon</li></ul>
+      <p class="article-lede">I wanted an LLM inference engine for my Mac that I actually understood line by line. No PyTorch, no MLX dependency, no full Xcode install. Just C++20, Metal shaders, and a small C-ABI on top.</p>
+    </header>
+
+    <p>When you rely on huge frameworks, it's easy to treat unified memory and GPU kernels like magic. I built <a href="https://github.com/jake-ogle/metal-lm">metal-lm</a> to force myself through every piece of the stack: mmap weight loading, BPE tokenization, Metal compute kernels, KV caching, group quantization, and an OpenAI-compatible server.</p>
+
+    <h2>Zero-copy loading and no full Xcode</h2>
+    <p>Apple Silicon shares physical memory between CPU and GPU, so copying gigabytes of weights into a second GPU buffer feels silly. I memory-map single and sharded safetensors files, align to 16 KB page boundaries, and pass them straight into <code>MTLDevice::newBufferWithBytesNoCopy</code>. The GPU reads directly from the OS page cache. When a tensor offset isn't aligned to 16 bytes, the loader falls back to copying just that tensor.</p>
+
+    <p>A tiny annoyance I wanted to avoid was forcing users to install all of Xcode just to run the Metal shader compiler. CMake embeds every <code>.metal</code> file into a generated C++ header at build time, and the runtime compiles them via <code>newLibraryWithSource:</code> using MSL 3.2 on macOS 15+ (falling back to MSL 3.1 on older versions). Apple Command Line Tools and CMake 3.25 are enough.</p>
+
+    <h2>Closing the gap from naive kernels to real bandwidth</h2>
+    <p>Getting a correct 24-layer BF16 forward pass running was step one. Step two was realizing how slow naive kernels are. My first baseline on a fanless MacBook Air M4 (24 GB unified memory, 120 GB/s theoretical DRAM bandwidth, running on battery) hit 261.5 tok/s prefill at <code>pp128</code> and 47.6 tok/s peak decode on <code>Qwen2.5-0.5B-Instruct</code> (942.3 MB BF16).</p>
+
+    <p>Switching prefill to 32x32x32 hardware <code>simdgroup_matrix</code> tiled GEMM, rewriting attention into zero-spill multi-SIMD-group FlashDecoding, fusing <code>add_rmsnorm</code>, <code>rope_kv_append</code>, <code>qkv_gemv</code>, and <code>gate_up_swiglu_gemv</code>, and moving KV caches to <code>StorageMode::Private</code> changed the picture fast:</p>
+
+    <pre><code>Benchmark                Baseline     Optimized    Speedup
+Prefill pp32             241.8 tok/s  1,813.2 tok/s  7.5x
+Prefill pp128            261.5 tok/s  2,517.0 tok/s  9.6x
+Decode attn (ctx=128)    5.61 ms      0.51 ms       10.7x
+Decode peak burst        47.6 tok/s   95.2 tok/s     2.0x (94.1 GB/s)</code></pre>
+
+    <p>On a fanless Air running on battery, thermal throttling is real. That 95.2 tok/s burst (78.4% of peak DRAM bandwidth) settles down to around 54.0 tok/s once clocks balance out. I added <code>--profile</code> to <code>metal-lm-bench</code> so it prints first-8 versus last-8 token timings instead of letting a short run hide throttling.</p>
+
+    <h2>MLX-compatible Q4 and Q8 quantization</h2>
+    <p>Next I added affine group quantization (<code>bits=4</code> or <code>8</code>, group sizes 32, 64, or 128) in standard MLX-compatible safetensors layout, with on-the-fly register dequantization inside the Metal kernels and a multi-threaded C++ quantizer. Quantizing <code>Qwen2.5-0.5B-Instruct</code> to Q4 takes roughly 240 ms and shrinks the weights from 942.3 MB to 265.2 MB (3.55x smaller). On the same M4 Air, Q4_G64 hits 146.4 tok/s sustained decode and 198.5 tok/s peak burst (and 227.8 tok/s under the standalone profiler). Q8_G64 lands in the middle at 95.0 tok/s sustained and 152.4 tok/s burst.</p>
+
+    <h2>Paranoia about parity</h2>
+    <p>Fast wrong math is useless, so every phase got checked against PyTorch or Hugging Face. My native C++20 byte-level BPE tokenizer (parsed with <code>yyjson</code> and CoreFoundation NFC normalization) matches <code>AutoTokenizer</code> 20/20 on Qwen test inputs and 18/18 on Mistral3/Tekken inputs. The full 24-layer Qwen2.5-0.5B BF16 logits hit cosine similarity <code>0.9998319</code> against PyTorch BF16 with a 5/5 top-5 token match. Multi-turn KV-cache prefix reuse matches fresh single-shot prefill with cosine <code>1.0000000</code>.</p>
+
+    <p>Under the hood, everything flows through a layered API: <code>libmetal_lm_core.a</code> feeds a narrow C-ABI in <code>libmetal_lm.dylib</code>, which both the Python <code>ctypes</code> CLI (packaged with <code>scikit-build-core</code>) and Rust tools like <code>velox</code> load directly. Since that initial push, I've expanded it to support Qwen3-MoE, Gemma 2/3, Phi-3/4, bidirectional <code>NemotronForDecision</code> scoring, a multi-slot OpenAI-compatible server with Prometheus metrics, and early Inkling-2 support. CI now checks the macOS CMake build on every push, though GPU kernel tests still have to run locally on real Apple Silicon.</p>
+  </article>
+  <p><a class="text-link" href="../index.html#blog">← Back to all articles</a></p>
+</main>
+</body>
+</html>

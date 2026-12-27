@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fafafa">
+  <meta name="description" content="Early notes on mpitk, a tiny Rust and MPI utility for parallel filesystem listing and greedy file bundling on HPC storage.">
+  <title>Parallel filesystem listing with Rust and MPI (mpitk) | Jacob Ogle</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <script src="../theme.js"></script>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html">Jacob Ogle</a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html#blog">← All articles</a>
+    </nav>
+    <div class="header-actions">
+      <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Toggle color theme" hidden>Dark</button>
+    </div>
+  </div>
+</header>
+<main id="main" class="wrap section article-page">
+  <article>
+    <header>
+      <p class="eyebrow">Writing · Jacob Ogle</p>
+      <h1>Parallel filesystem listing with Rust and MPI</h1>
+      <p class="body-copy"><time datetime="2026-10-21">October 21, 2026</time></p>
+      <ul class="blog-tags" aria-label="Article tags"><li>Rust</li><li>MPI</li><li>HPC</li></ul>
+      <p class="article-lede">Walking huge parallel filesystems from a single process hurts fast. mpitk-ls is a small experimental Rust binary that fans directory traversal out across MPI ranks and greedily groups files into archive-ready bundles.</p>
+    </header>
+
+    <p>When you're dealing with petabyte-scale storage on Lustre or GPFS, plain <code>find</code> or <code>ls -R</code> spends almost all its time waiting on metadata round-trips from one thread. Usually the job right after listing is packing files into tarballs or object-store chunks of a predictable size. <a href="https://github.com/jake-ogle/mpitk">mpitk</a> started as a small experiment to do both steps in one binary, using the only crate I needed: <code>mpi = "0.8"</code>.</p>
+
+    <h2>A plain coordinator-worker queue</h2>
+    <p>If you launch with one rank, rank 0 just walks the tree locally with a stack. With two or more ranks, rank 0 switches into a coordinator while every other rank runs a stateless worker loop.</p>
+
+    <p>Instead of pulling in a serialization library, I wrote a tiny length-prefixed little-endian byte encoder (<code>encode_fields</code> and <code>decode_fields</code>) using three MPI message tags: <code>REQUEST_TAG</code> (10), <code>RESPONSE_TAG</code> (11), and <code>RESULT_TAG</code> (12). Workers ask for work. They get a directory path back, call <code>fs::read_dir</code> and <code>fs::metadata</code>, and return two lists: newly discovered subdirectories plus formatted tab-separated entries. Rank 0 appends the subdirectories to a <code>VecDeque</code>, tracks how many tasks are still in flight, and waits to broadcast <code>stop</code> until both the queue and the in-flight counter hit zero. When a worker returns early while other ranks are still scanning, it waits in a queue so it can pick up fresh subdirectories right away.</p>
+
+    <h2>Greedy bundling after sorting</h2>
+    <p>Before printing or writing with <code>-dump</code>, rank 0 sorts every entry by filepath and escapes tabs, newlines, and carriage returns so weird filenames don't corrupt downstream TSV parsing. Each line carries entry type, byte size, human-readable size, modification time in Unix seconds, and filepath.</p>
+
+    <pre><code>cargo build --release --bin mpitk-ls
+mpirun -n 4 target/release/mpitk-ls /path/to/directory -bundle-size 1GiB -dump files.tsv</code></pre>
+
+    <p>Passing <code>-bundle-files N</code> or <code>-bundle-size SIZE</code> prepends a <code>bundle_id</code> column. The assignment pass is greedy in filepath order. Regular files and symlinks get incrementing IDs, while directories get <code>-</code>. If a single file exceeds the byte cap, it gets its own bundle instead of failing the run, and size parsing accepts units from bytes all the way up to <code>EB</code> and <code>EiB</code>.</p>
+
+    <h2>Honest limits</h2>
+    <p>The README has a giant experimental warning for a reason. I haven't run this in production yet. Point it at tens of millions of files and two bottlenecks show up right away. Rank 0 currently holds every discovered entry in memory before sorting and writing, which won't scale forever. A single coordinator also chokes once you throw dozens of nodes at a wide tree. And it calls <code>fs::metadata</code> (following symlinks) rather than <code>symlink_metadata</code>, so broken links emit error rows. Still, for a single-file Rust binary with one dependency, it's a clean starting point for prototyping MPI metadata workflows without dragging in a big C codebase.</p>
+  </article>
+  <p><a class="text-link" href="../index.html#blog">← Back to all articles</a></p>
+</main>
+</body>
+</html>

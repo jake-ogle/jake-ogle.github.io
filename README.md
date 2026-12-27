@@ -1,6 +1,6 @@
 # Jacob Ogle — personal site
 
-A dependency-free, terminal/HPC-inspired personal portfolio and technical blog deployed via GitHub Pages at [jake-ogle.github.io](https://jake-ogle.github.io/).
+A dependency-free personal portfolio and technical blog deployed via GitHub Pages at [jake-ogle.github.io](https://jake-ogle.github.io/). Styled with a civic-modern aesthetic inspired by [america.gov](https://america.gov/) — editorial display serif paired with neo-grotesque sans, deep navy palette (`#002664` / `#000c1f`), soft blue surfaces (`#f1f5fb`), a conversational search bar with quick-action chips, and modular cards.
 
 ## Preview
 
@@ -18,23 +18,18 @@ The workflow in `.github/workflows/pages.yml` publishes on pushes to `main` to h
 
 ## Editing
 
-- `index.html`: profile, technical overview, experience, education, publications, contact.
-- `styles.css`: responsive light and dark palettes, typography, and layout.
-- `script.js`: optional terminal navigation, help, profile, and command history.
+- `index.html`: utility banner, conversational hero & prompt chips, scale cards, capabilities, featured open-source projects, experience timeline, background/education/publications, technical writing, and contact card.
+- `styles.css`: responsive light and dark palettes, typography, rounded pill/card geometry, and layout.
+- `script.js`: client-side prompt bar answering questions about experience, projects, stack, publications, education, contact, and résumé with keyboard history (`↑` / `↓`).
+- `theme.js`: light/dark theme toggle persisted in `localStorage`.
 - `assets/Jacob_Ogle_Resume.pdf`: current downloadable résumé.
 
-The main navigation and all content work without JavaScript. The terminal supports `help`, `whoami`, `work`, `experience`, `skills`, `about`, `contact`, `resume`, and `clear`. Up/down arrows recall commands. User input is rendered as plain text and is never executed.
+All navigation, content, and links work without JavaScript.
 
 ## Writing technical articles
 
-The homepage's **blog** section supports articles with multiple tags. Articles are
-ordinary HTML files, so there is no build step or account to configure.
-
 1. Copy `blog/_template.html` to a descriptive filename, e.g. `blog/parallel-file-scanning.html`.
-2. Replace the title (in both `<title>` and `<h1>`), description, date, tags, and
-   body. Remove the `<meta name="robots" content="noindex">` line from your copy.
-   Use `<h2>` for sections and `<pre><code>` for code; escape `<` as `&lt;`
-   and `&` as `&amp;` inside code examples.
+2. Replace the title (in both `<title>` and `<h1>`), description, date, tags, and body. Remove `<meta name="robots" content="noindex">` from your copy.
 3. Add a card inside `#blog-posts` in `index.html`, newest first:
 
    ```html
@@ -46,15 +41,5 @@ ordinary HTML files, so there is no build step or account to configure.
    </article>
    ```
 
-   Keep the visible tags and comma-separated `data-tags` in sync. Tags are
-   case-sensitive; reuse consistent spelling. `blog.js` builds tag filter buttons
-   automatically from published cards. Article links and content work without JS.
+   Keep the visible tags and comma-separated `data-tags` in sync. `blog.js` builds tag filter buttons automatically from published cards.
 4. Preview locally, then commit and push to `main` to publish through GitHub Pages.
-
-## Color themes
-
-Light mode is the default. The header's **Light mode** toggle switches palettes
-and remembers the selection in local storage across visits and article pages.
-If browser storage is unavailable, the toggle still works for the current page.
-`theme.js` restores the choice before the stylesheet loads. New articles copied
-from the template include the same toggle automatically.

@@ -10,12 +10,12 @@
   function applyTheme() {
     root.dataset.theme = theme;
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = theme === 'light' ? '#f6f8f2' : '#101510';
+    if (meta) meta.content = theme === 'light' ? '#ffffff' : '#0b0d12';
     const button = document.querySelector('.theme-toggle');
     if (button) {
       button.hidden = false;
-      button.textContent = 'Light mode';
-      button.setAttribute('aria-pressed', String(theme === 'light'));
+      button.textContent = theme === 'light' ? 'Dark' : 'Light';
+      button.setAttribute('aria-pressed', String(theme === 'dark'));
     }
   }
 

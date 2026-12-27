@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f8f2">
+  <meta name="theme-color" content="#ffffff">
   <!-- Remove noindex from your published copy. -->
   <meta name="robots" content="noindex">
   <meta name="description" content="Replace with a short article summary.">
@@ -13,18 +13,27 @@
   <link rel="stylesheet" href="../styles.css">
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">Skip to main content</a>
 <header class="site-header">
-  <a class="brand" href="../index.html">&gt;_ jake@ogle:~</a>
-  <nav aria-label="Main navigation"><a href="../index.html#blog">← All articles</a></nav>
-  <button class="theme-toggle" type="button" aria-pressed="true" hidden>Light mode</button>
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-seal" aria-hidden="true">JO</span>
+      <span class="brand-wordmark">Jacob Ogle</span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="../index.html#blog">← All articles</a>
+    </nav>
+    <div class="header-actions">
+      <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Toggle color theme" hidden>Dark</button>
+    </div>
+  </div>
 </header>
 <main id="main" class="wrap section article-page">
   <article>
     <header>
-      <p class="eyebrow">TECHNICAL WRITING / JACOB OGLE</p>
+      <p class="eyebrow">Technical Writing · Jacob Ogle</p>
       <h1>Article title</h1>
-      <p class="about-copy"><time datetime="2026-10-31">October 31, 2026</time></p>
+      <p class="body-copy"><time datetime="2026-10-31">October 31, 2026</time></p>
       <ul class="blog-tags" aria-label="Article tags"><li>Python</li><li>Infrastructure</li></ul>
       <p class="article-lede">A short introduction to the problem and what the reader will learn.</p>
     </header>

@@ -1,6 +1,6 @@
 # Jacob Ogle — personal site
 
-A dependency-free personal portfolio and technical blog deployed via GitHub Pages at [jake-ogle.github.io](https://jake-ogle.github.io/). Styled with a civic-modern aesthetic inspired by [america.gov](https://america.gov/) — editorial display serif paired with neo-grotesque sans, deep navy palette (`#002664` / `#000c1f`), soft blue surfaces (`#f1f5fb`), a conversational search bar with quick-action chips, and modular cards.
+A dependency-free personal portfolio and technical blog deployed via GitHub Pages at [jake-ogle.github.io](https://jake-ogle.github.io/). Styled with a brutalist monochrome aesthetic — stark concrete-white and pitch-black palette (`#f3f3ee` / `#0d0d0d`), acid-yellow highlight accent (`#d4ff24`), sharp `0px` corners, exposed `2px` borders, hard offset drop shadows, heavy neo-grotesque headlines paired with monospace metadata, and a conversational query bar.
 
 ## Preview
 
